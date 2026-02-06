@@ -14,14 +14,14 @@ import { Search, X, SlidersHorizontal } from 'lucide-react';
 import { lessons } from '@/data/dummyData';
 
 const subjects = ['All Subjects', 'Math', 'Science', 'English', 'History'];
-const grades = ['All Grades', '6th Grade', '7th Grade', '8th Grade', '9th Grade'];
-const styles = ['All Styles', 'Project-Based', 'Inquiry', 'Direct Instruction'];
+const levels = ['All Levels', 'K', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', 'Honors', 'AP'];
+const styles = ['All Styles', 'Project-Based', 'Inquiry', 'Direct Instruction', 'Interactive', 'Experiential'];
 const performance = ['Any Performance', 'High Mastery (>80%)', 'Highly Rated (>4.5★)', 'Most Forked'];
 const sortOptions = ['Highest Mastery', 'Most Forked', 'Trending', 'Newest', 'Highest Rated'];
 
 interface Filter {
   subject: string;
-  grade: string;
+  level: string;
   style: string;
   performance: string;
 }
@@ -30,7 +30,7 @@ export default function LessonLibrary() {
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<Filter>({
     subject: 'All Subjects',
-    grade: 'All Grades',
+    level: 'All Levels',
     style: 'All Styles',
     performance: 'Any Performance',
   });
@@ -44,7 +44,7 @@ export default function LessonLibrary() {
   const clearFilter = (key: keyof Filter) => {
     const defaults: Filter = {
       subject: 'All Subjects',
-      grade: 'All Grades',
+      level: 'All Levels',
       style: 'All Styles',
       performance: 'Any Performance',
     };
@@ -54,7 +54,7 @@ export default function LessonLibrary() {
   const clearAllFilters = () => {
     setFilters({
       subject: 'All Subjects',
-      grade: 'All Grades',
+      level: 'All Levels',
       style: 'All Styles',
       performance: 'Any Performance',
     });
@@ -69,7 +69,7 @@ export default function LessonLibrary() {
     if (filters.subject !== 'All Subjects' && lesson.subject !== filters.subject) {
       return false;
     }
-    if (filters.grade !== 'All Grades' && lesson.grade !== filters.grade) {
+    if (filters.level !== 'All Levels' && lesson.grade !== filters.level) {
       return false;
     }
     if (filters.performance === 'High Mastery (>80%)' && lesson.masteryRate <= 80) {
@@ -143,16 +143,16 @@ export default function LessonLibrary() {
             </Select>
 
             <Select
-              value={filters.grade}
-              onValueChange={(value) => setFilters({ ...filters, grade: value })}
+              value={filters.level}
+              onValueChange={(value) => setFilters({ ...filters, level: value })}
             >
               <SelectTrigger className="w-[130px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {grades.map((grade) => (
-                  <SelectItem key={grade} value={grade}>
-                    {grade}
+                {levels.map((level) => (
+                  <SelectItem key={level} value={level}>
+                    {level}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -257,16 +257,16 @@ export default function LessonLibrary() {
               </Select>
 
               <Select
-                value={filters.grade}
-                onValueChange={(value) => setFilters({ ...filters, grade: value })}
+                value={filters.level}
+                onValueChange={(value) => setFilters({ ...filters, level: value })}
               >
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {grades.map((grade) => (
-                    <SelectItem key={grade} value={grade}>
-                      {grade}
+                  {levels.map((level) => (
+                    <SelectItem key={level} value={level}>
+                      {level}
                     </SelectItem>
                   ))}
                 </SelectContent>
