@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -21,6 +22,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import { analyticsData, students, lessons } from '@/data/dummyData';
+import { courseLessonLinks } from '@/data/lessonInsights';
+import LessonInsightsDialog from '@/components/analytics/LessonInsightsDialog';
 import {
   BarChart,
   Bar,
@@ -29,12 +32,17 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  LineChart,
-  Line,
-  Legend,
 } from 'recharts';
 
 export default function Analytics() {
+  const [selectedLesson, setSelectedLesson] = useState<typeof lessons[0] | null>(null);
+  const [insightsOpen, setInsightsOpen] = useState(false);
+
+  const handleShowInsights = (lesson: typeof lessons[0]) => {
+    setSelectedLesson(lesson);
+    setInsightsOpen(true);
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8">
       {/* Header */}
@@ -138,11 +146,7 @@ export default function Analytics() {
                 {students.filter(s => (s.completionRate || 0) < 70).slice(0, 5).map((student) => (
                   <div key={student.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
                     <div className="flex items-center gap-4">
-                      <img
-                        src={student.avatar}
-                        alt={student.name}
-                        className="w-10 h-10 rounded-full"
-                      />
+                      <img src={student.avatar} alt={student.name} className="w-10 h-10 rounded-full" />
                       <div>
                         <p className="font-medium">{student.name}</p>
                         <p className="text-sm text-muted-foreground">
@@ -169,7 +173,7 @@ export default function Analytics() {
         {/* Lesson Effectiveness Tab */}
         <TabsContent value="lessons" className="space-y-6">
           <div className="grid gap-6">
-            {lessons.slice(0, 3).map((lesson) => (
+            {lessons.slice(0, 4).map((lesson) => (
               <Card key={lesson.id}>
                 <CardContent className="p-6">
                   <div className="flex flex-col lg:flex-row lg:items-center gap-6">
@@ -204,7 +208,13 @@ export default function Analytics() {
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <Button variant="outline" size="sm">See Detailed Analytics</Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleShowInsights(lesson)}
+                      >
+                        See Detailed Analytics
+                      </Button>
                     </div>
                   </div>
                 </CardContent>
@@ -215,7 +225,6 @@ export default function Analytics() {
 
         {/* AI Usage Tab */}
         <TabsContent value="ai" className="space-y-6">
-          {/* AI Usage Overview */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Card>
               <CardContent className="p-6">
@@ -260,25 +269,20 @@ export default function Analytics() {
             </Card>
           </div>
 
-          {/* AI Usage by Student */}
           <Card>
             <CardHeader>
               <CardTitle>Student AI Usage</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {students.slice(0, 6).map((student, index) => {
-                  const interactions = Math.floor(Math.random() * 8);
-                  const effectiveness = ['Effective', 'Moderate', 'Concerning'][Math.floor(Math.random() * 3)];
+                {students.slice(0, 6).map((student) => {
+                  const interactions = [3, 5, 1, 7, 2, 4][students.indexOf(student) % 6];
+                  const effectiveness = (['Effective', 'Moderate', 'Concerning'] as const)[students.indexOf(student) % 3];
                   
                   return (
                     <div key={student.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
                       <div className="flex items-center gap-4">
-                        <img
-                          src={student.avatar}
-                          alt={student.name}
-                          className="w-10 h-10 rounded-full"
-                        />
+                        <img src={student.avatar} alt={student.name} className="w-10 h-10 rounded-full" />
                         <div>
                           <p className="font-medium">{student.name}</p>
                           <p className="text-sm text-muted-foreground">
@@ -290,17 +294,15 @@ export default function Analytics() {
                         <Badge
                           className={
                             effectiveness === 'Effective'
-                              ? 'badge-success'
+                              ? 'bg-success/10 text-success border-success/20'
                               : effectiveness === 'Moderate'
-                              ? 'badge-warning'
-                              : 'badge-danger'
+                              ? 'bg-warning/10 text-warning border-warning/20'
+                              : 'bg-destructive/10 text-destructive border-destructive/20'
                           }
                         >
                           {effectiveness}
                         </Badge>
-                        <Button variant="outline" size="sm">
-                          Review
-                        </Button>
+                        <Button variant="outline" size="sm">Review</Button>
                       </div>
                     </div>
                   );
@@ -309,7 +311,6 @@ export default function Analytics() {
             </CardContent>
           </Card>
 
-          {/* AI Insights */}
           <Card>
             <CardHeader>
               <CardTitle>AI Usage Patterns</CardTitle>
@@ -352,11 +353,7 @@ export default function Analytics() {
                   {students.map((student) => (
                     <SelectItem key={student.id} value={student.id.toString()}>
                       <div className="flex items-center gap-2">
-                        <img
-                          src={student.avatar}
-                          alt={student.name}
-                          className="w-6 h-6 rounded-full"
-                        />
+                        <img src={student.avatar} alt={student.name} className="w-6 h-6 rounded-full" />
                         {student.name}
                       </div>
                     </SelectItem>
@@ -372,6 +369,15 @@ export default function Analytics() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Lesson Insights Dialog */}
+      {selectedLesson && (
+        <LessonInsightsDialog
+          lesson={selectedLesson}
+          open={insightsOpen}
+          onOpenChange={setInsightsOpen}
+        />
+      )}
     </div>
   );
 }

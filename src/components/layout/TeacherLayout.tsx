@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import sangamLogo from '@/assets/sangam-logo.png';
 import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -63,10 +64,7 @@ export default function TeacherLayout() {
         <div className="flex h-16 items-center px-4 lg:px-6">
           {/* Logo */}
           <Link to="/teacher/dashboard" className="flex items-center gap-2 mr-6">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <GraduationCap className="w-5 h-5 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-bold hidden sm:inline">Sangam</span>
+            <img src={sangamLogo} alt="Sangam" className="h-8" />
           </Link>
 
           {/* Page Title - Mobile */}
