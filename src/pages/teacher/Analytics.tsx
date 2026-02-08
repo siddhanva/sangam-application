@@ -3,7 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+<<<<<<< HEAD
 import { Progress } from '@/components/ui/progress';
+=======
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 import {
   Select,
   SelectContent,
@@ -21,6 +24,7 @@ import {
   MessageSquare,
   CheckCircle2,
   XCircle,
+<<<<<<< HEAD
   ArrowUpRight,
   ArrowDownRight,
   Target,
@@ -29,10 +33,13 @@ import {
   ShieldAlert,
   Eye,
   Zap,
+=======
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 } from 'lucide-react';
 import { analyticsData, students, lessons } from '@/data/dummyData';
 import { courseLessonLinks } from '@/data/lessonInsights';
 import LessonInsightsDialog from '@/components/analytics/LessonInsightsDialog';
+<<<<<<< HEAD
 import MasteryDashboard from '@/components/MasteryDashboard';
 import {
   studentAIUsageData,
@@ -40,6 +47,8 @@ import {
   getEffectivenessLabel,
   type StudentAIUsage,
 } from '@/utils/contentModeration';
+=======
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 import {
   BarChart,
   Bar,
@@ -48,6 +57,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+<<<<<<< HEAD
   LineChart,
   Line,
   AreaChart,
@@ -71,12 +81,20 @@ export default function Analytics() {
   const [insightsOpen, setInsightsOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<string>('');
   const [selectedAIStudent, setSelectedAIStudent] = useState<StudentAIUsage | null>(null);
+=======
+} from 'recharts';
+
+export default function Analytics() {
+  const [selectedLesson, setSelectedLesson] = useState<typeof lessons[0] | null>(null);
+  const [insightsOpen, setInsightsOpen] = useState(false);
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 
   const handleShowInsights = (lesson: typeof lessons[0]) => {
     setSelectedLesson(lesson);
     setInsightsOpen(true);
   };
 
+<<<<<<< HEAD
   const currentStudent = students.find(s => s.id.toString() === selectedStudent);
 
   // Generate student-specific data
@@ -89,6 +107,8 @@ export default function Analytics() {
     { name: 'HW 3', score: 90, avg: 84, date: 'Jan 22' },
   ];
 
+=======
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8">
       {/* Header */}
@@ -168,6 +188,7 @@ export default function Analytics() {
             />
           </div>
 
+<<<<<<< HEAD
           {/* Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card>
@@ -229,10 +250,30 @@ export default function Analytics() {
               </CardContent>
             </Card>
           </div>
+=======
+          {/* Performance Distribution */}
+          <Card>
+            <CardHeader>
+              <CardTitle>How Your Class Is Doing</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={analyticsData.studentPerformance}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                  <XAxis dataKey="range" tick={{ fontSize: 12 }} />
+                  <YAxis tick={{ fontSize: 12 }} />
+                  <Tooltip />
+                  <Bar dataKey="count" fill="#4F46E5" radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 
           {/* Students Needing Help */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
+<<<<<<< HEAD
               <CardTitle className="text-base">Students Needing Help</CardTitle>
               <Button variant="outline" size="sm">Message All</Button>
             </CardHeader>
@@ -244,13 +285,30 @@ export default function Analytics() {
                       <img src={student.avatar} alt={student.name} className="w-10 h-10 rounded-full object-cover" />
                       <div>
                         <p className="font-medium text-sm">{student.name}</p>
+=======
+              <CardTitle>Students Needing Help</CardTitle>
+              <Button variant="outline" size="sm">Message All</Button>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {students.filter(s => (s.completionRate || 0) < 70).slice(0, 5).map((student) => (
+                  <div key={student.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-4">
+                      <img src={student.avatar} alt={student.name} className="w-10 h-10 rounded-full" />
+                      <div>
+                        <p className="font-medium">{student.name}</p>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                         <p className="text-sm text-muted-foreground">
                           Current: {student.grade} • {student.completionRate}% completed
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
+<<<<<<< HEAD
                       <Badge variant="secondary" className="bg-warning/10 text-warning border-warning/20">
+=======
+                      <Badge variant="secondary" className="bg-warning/10 text-warning">
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                         Needs Attention
                       </Badge>
                       <Button variant="outline" size="sm">
@@ -269,7 +327,11 @@ export default function Analytics() {
         <TabsContent value="lessons" className="space-y-6">
           <div className="grid gap-6">
             {lessons.slice(0, 4).map((lesson) => (
+<<<<<<< HEAD
               <Card key={lesson.id} className="hover:shadow-sm transition-shadow">
+=======
+              <Card key={lesson.id}>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                 <CardContent className="p-6">
                   <div className="flex flex-col lg:flex-row lg:items-center gap-6">
                     <img
@@ -318,6 +380,7 @@ export default function Analytics() {
           </div>
         </TabsContent>
 
+<<<<<<< HEAD
         {/* AI Usage & Dependency Tab */}
         <TabsContent value="ai" className="space-y-6">
           {/* Overview Stats */}
@@ -331,11 +394,28 @@ export default function Analytics() {
                   <div>
                     <p className="text-2xl font-bold">{studentAIUsageData.length}/{studentAIUsageData.length}</p>
                     <p className="text-xs text-muted-foreground">Students Used AI</p>
+=======
+        {/* AI Usage Tab */}
+        <TabsContent value="ai" className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Card>
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Brain className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Students Used AI</p>
+                    <p className="text-2xl font-bold">
+                      {analyticsData.aiUsage.studentsUsedAI}/{analyticsData.aiUsage.totalStudents}
+                    </p>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                   </div>
                 </div>
               </CardContent>
             </Card>
             <Card>
+<<<<<<< HEAD
               <CardContent className="p-5">
                 <div className="flex items-center gap-3">
                   <div className="w-11 h-11 rounded-xl bg-success/10 flex items-center justify-center">
@@ -346,11 +426,22 @@ export default function Analytics() {
                       {Math.round(studentAIUsageData.reduce((a, b) => a + b.totalInteractions, 0) / studentAIUsageData.length)}
                     </p>
                     <p className="text-xs text-muted-foreground">Avg Interactions / Student</p>
+=======
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-success/10 flex items-center justify-center">
+                    <MessageSquare className="w-6 h-6 text-success" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Avg Interactions</p>
+                    <p className="text-2xl font-bold">{analyticsData.aiUsage.avgInteractions}</p>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                   </div>
                 </div>
               </CardContent>
             </Card>
             <Card>
+<<<<<<< HEAD
               <CardContent className="p-5">
                 <div className="flex items-center gap-3">
                   <div className="w-11 h-11 rounded-xl bg-warning/10 flex items-center justify-center">
@@ -376,12 +467,23 @@ export default function Analytics() {
                       {studentAIUsageData.reduce((a, b) => a + b.flaggedMessages, 0)}
                     </p>
                     <p className="text-xs text-muted-foreground">Flagged Messages</p>
+=======
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-warning/10 flex items-center justify-center">
+                    <CheckCircle2 className="w-6 h-6 text-warning" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Effective Use Rate</p>
+                    <p className="text-2xl font-bold">{analyticsData.aiUsage.effectiveUseRate}%</p>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                   </div>
                 </div>
               </CardContent>
             </Card>
           </div>
 
+<<<<<<< HEAD
           {/* Reliance vs Effectiveness Scatter (visual table) */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
@@ -487,10 +589,51 @@ export default function Analytics() {
                       </button>
                     );
                   })}
+=======
+          <Card>
+            <CardHeader>
+              <CardTitle>Student AI Usage</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {students.slice(0, 6).map((student) => {
+                  const interactions = [3, 5, 1, 7, 2, 4][students.indexOf(student) % 6];
+                  const effectiveness = (['Effective', 'Moderate', 'Concerning'] as const)[students.indexOf(student) % 3];
+                  
+                  return (
+                    <div key={student.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+                      <div className="flex items-center gap-4">
+                        <img src={student.avatar} alt={student.name} className="w-10 h-10 rounded-full" />
+                        <div>
+                          <p className="font-medium">{student.name}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {interactions} AI interactions
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <Badge
+                          className={
+                            effectiveness === 'Effective'
+                              ? 'bg-success/10 text-success border-success/20'
+                              : effectiveness === 'Moderate'
+                              ? 'bg-warning/10 text-warning border-warning/20'
+                              : 'bg-destructive/10 text-destructive border-destructive/20'
+                          }
+                        >
+                          {effectiveness}
+                        </Badge>
+                        <Button variant="outline" size="sm">Review</Button>
+                      </div>
+                    </div>
+                  );
+                })}
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
               </div>
             </CardContent>
           </Card>
 
+<<<<<<< HEAD
           {/* Selected Student Deep Dive */}
           {selectedAIStudent && (
             <Card className="border-primary/20 shadow-lg">
@@ -737,6 +880,31 @@ export default function Analytics() {
               <p className="text-center text-xs text-muted-foreground mt-2">
                 Total class AI usage increased <span className="font-semibold text-amber-600">47%</span> over 10 weeks — monitor for over-dependency
               </p>
+=======
+          <Card>
+            <CardHeader>
+              <CardTitle>AI Usage Patterns</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="p-4 bg-success/10 rounded-lg border border-success/20">
+                <div className="flex items-center gap-2 text-success font-medium">
+                  <CheckCircle2 className="w-5 h-5" />
+                  Positive Finding
+                </div>
+                <p className="text-sm mt-2">
+                  Effective AI users scored 18% higher on average. Most common uses: Vocabulary help, step-by-step explanations.
+                </p>
+              </div>
+              <div className="p-4 bg-warning/10 rounded-lg border border-warning/20">
+                <div className="flex items-center gap-2 text-warning font-medium">
+                  <AlertTriangle className="w-5 h-5" />
+                  Attention Needed
+                </div>
+                <p className="text-sm mt-2">
+                  Jake's AI usage pattern suggests copying rather than learning. Consider a check-in conversation.
+                </p>
+              </div>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
             </CardContent>
           </Card>
         </TabsContent>
@@ -745,10 +913,17 @@ export default function Analytics() {
         <TabsContent value="student" className="space-y-6">
           <Card>
             <CardHeader>
+<<<<<<< HEAD
               <CardTitle className="text-base">Select a Student</CardTitle>
             </CardHeader>
             <CardContent>
               <Select value={selectedStudent} onValueChange={setSelectedStudent}>
+=======
+              <CardTitle>Select a Student</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Select>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                 <SelectTrigger className="w-full sm:w-[300px]">
                   <SelectValue placeholder="Choose a student..." />
                 </SelectTrigger>
@@ -763,6 +938,7 @@ export default function Analytics() {
                   ))}
                 </SelectContent>
               </Select>
+<<<<<<< HEAD
             </CardContent>
           </Card>
 
@@ -968,6 +1144,15 @@ export default function Analytics() {
               </CardContent>
             </Card>
           )}
+=======
+              
+              <div className="mt-8 text-center text-muted-foreground py-12">
+                <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                <p>Select a student to view their detailed performance data</p>
+              </div>
+            </CardContent>
+          </Card>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
         </TabsContent>
       </Tabs>
 

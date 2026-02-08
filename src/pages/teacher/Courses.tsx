@@ -1,15 +1,22 @@
+<<<<<<< HEAD
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+=======
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+<<<<<<< HEAD
 import {
   Dialog,
   DialogContent,
@@ -47,6 +54,12 @@ export default function Courses() {
     });
   };
 
+=======
+import { Plus, Users, BookOpen, ClipboardList, MoreVertical, ArrowRight } from 'lucide-react';
+import { courses } from '@/data/dummyData';
+
+export default function Courses() {
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
   return (
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8">
       {/* Header */}
@@ -57,6 +70,7 @@ export default function Courses() {
             Organize your classes and track student progress
           </p>
         </div>
+<<<<<<< HEAD
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
           <DialogTrigger asChild>
             <Button>
@@ -93,10 +107,17 @@ export default function Courses() {
             </div>
           </DialogContent>
         </Dialog>
+=======
+        <Button>
+          <Plus className="w-4 h-4 mr-2" />
+          New Course
+        </Button>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
       </div>
 
       {/* Course Grid */}
       <div className="grid md:grid-cols-2 gap-6">
+<<<<<<< HEAD
         {courses.map((course) => {
           const courseAssignments = assignments.filter(a => a.courseId === course.id);
           const recentStudents = students.slice(0, 5);
@@ -214,6 +235,69 @@ export default function Courses() {
             </Card>
           );
         })}
+=======
+        {courses.map((course) => (
+          <Card
+            key={course.id}
+            className="overflow-hidden hover:shadow-medium transition-shadow"
+            style={{ borderLeftWidth: 4, borderLeftColor: course.color }}
+          >
+            <CardContent className="p-6">
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold">{course.name}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{course.code}</p>
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                      <MoreVertical className="w-4 h-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem>Edit Course</DropdownMenuItem>
+                    <DropdownMenuItem>View Roster</DropdownMenuItem>
+                    <DropdownMenuItem>Post Announcement</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+
+              <div className="flex items-center gap-4 mt-4 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1">
+                  <Users className="w-4 h-4" />
+                  {course.studentCount} students
+                </span>
+                <span className="flex items-center gap-1">
+                  <BookOpen className="w-4 h-4" />
+                  {course.activeAssignments} active lessons
+                </span>
+              </div>
+
+              <div className="flex items-center gap-4 mt-4">
+                <div className="flex-1">
+                  <div className="flex items-center justify-between text-sm mb-1">
+                    <span className="text-muted-foreground">Class Average</span>
+                    <span className="font-semibold">{course.avgPerformance}%</span>
+                  </div>
+                  <div className="h-2 bg-muted rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-primary rounded-full transition-all"
+                      style={{ width: `${course.avgPerformance}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <Button className="w-full mt-6" variant="outline" asChild>
+                <Link to={`/teacher/courses/${course.id}`}>
+                  View Course
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
       </div>
     </div>
   );

@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { useState } from 'react';
+=======
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -13,6 +16,7 @@ import {
   ArrowRight,
   Calendar,
   Award,
+<<<<<<< HEAD
   Target,
   Zap,
   TrendingUp,
@@ -51,6 +55,13 @@ const achievements = [
 export default function StudentDashboard() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<'week' | 'past' | 'all'>('week');
+=======
+} from 'lucide-react';
+import { courses, assignments, studentProgress } from '@/data/dummyData';
+
+export default function StudentDashboard() {
+  const { user } = useAuth();
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -66,9 +77,15 @@ export default function StudentDashboard() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'completed':
+<<<<<<< HEAD
         return <Badge className="bg-success/10 text-success border-success/20">Completed</Badge>;
       case 'in-progress':
         return <Badge className="bg-primary/10 text-primary border-primary/20">In Progress</Badge>;
+=======
+        return <Badge className="badge-success">Completed</Badge>;
+      case 'in-progress':
+        return <Badge className="badge-primary">In Progress</Badge>;
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
       default:
         return <Badge variant="secondary">Not Started</Badge>;
     }
@@ -81,6 +98,7 @@ export default function StudentDashboard() {
         <h1 className="text-3xl font-bold">
           Welcome back, {user?.name?.split(' ')[0]}! 👋
         </h1>
+<<<<<<< HEAD
         <div className="flex items-center gap-4 mt-2 flex-wrap">
           <p className="text-muted-foreground">
             Keep up the great work!
@@ -88,10 +106,20 @@ export default function StudentDashboard() {
           <div className="flex items-center gap-2 text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full">
             <Flame className="w-4 h-4" />
             <span className="font-semibold text-sm">5-day streak! 🔥</span>
+=======
+        <div className="flex items-center gap-4 mt-2">
+          <p className="text-muted-foreground">
+            Keep up the great work!
+          </p>
+          <div className="flex items-center gap-2 text-warning">
+            <Flame className="w-5 h-5" />
+            <span className="font-semibold">5-day streak! 🔥</span>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
           </div>
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Quick Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <Card>
@@ -228,16 +256,31 @@ export default function StudentDashboard() {
                 {tab === 'week' ? 'Due This Week' : tab === 'past' ? 'Past Due' : 'All'}
               </button>
             ))}
+=======
+      {/* What's Due Section */}
+      <section className="mb-10">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold">What's Due</h2>
+          <div className="flex gap-2">
+            <Button variant="ghost" size="sm">Due This Week</Button>
+            <Button variant="ghost" size="sm">Past Due</Button>
+            <Button variant="ghost" size="sm">All</Button>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
           </div>
         </div>
 
         <div className="grid gap-4">
           {studentProgress.map((item) => {
+<<<<<<< HEAD
             const course = courses[0];
+=======
+            const course = courses[0]; // Mock association
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
             
             return (
               <Card
                 key={item.lessonId}
+<<<<<<< HEAD
                 className="overflow-hidden hover:shadow-medium transition-all duration-200"
                 style={{ borderLeftWidth: 4, borderLeftColor: course.color }}
               >
@@ -251,6 +294,18 @@ export default function StudentDashboard() {
                       <h3 className="text-lg font-semibold mt-1">{item.lessonTitle}</h3>
                       
                       <div className="flex items-center gap-4 mt-2">
+=======
+                className="overflow-hidden hover:shadow-medium transition-shadow"
+                style={{ borderLeftWidth: 4, borderLeftColor: course.color }}
+              >
+                <CardContent className="p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex-1">
+                      <p className="text-sm text-muted-foreground">{course.name}</p>
+                      <h3 className="text-lg font-semibold mt-1">{item.lessonTitle}</h3>
+                      
+                      <div className="flex items-center gap-4 mt-3">
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <BookOpen className="w-4 h-4" />
                           Lesson
@@ -276,7 +331,11 @@ export default function StudentDashboard() {
                       ) : item.status === 'completed' ? (
                         <div className="flex items-center gap-2 text-success">
                           <CheckCircle2 className="w-5 h-5" />
+<<<<<<< HEAD
                           <span className="font-semibold text-lg">{item.score}%</span>
+=======
+                          <span className="font-semibold">{item.score}%</span>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                         </div>
                       ) : null}
 
@@ -303,7 +362,11 @@ export default function StudentDashboard() {
       </section>
 
       {/* Recent Grades */}
+<<<<<<< HEAD
       <section className="mb-8">
+=======
+      <section className="mb-10">
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold">Recent Grades</h2>
           <Button variant="ghost" size="sm" asChild>
@@ -316,6 +379,7 @@ export default function StudentDashboard() {
 
         <div className="grid gap-3">
           {[
+<<<<<<< HEAD
             { name: 'Fractions Quiz', score: 92, date: 'Jan 18', course: 'Algebra', trend: 'up' },
             { name: 'Linear Equations Worksheet', score: 85, date: 'Jan 16', course: 'Algebra', trend: 'down' },
             { name: 'Variables Practice', score: 78, date: 'Jan 14', course: 'Pre-Algebra', trend: 'up' },
@@ -355,6 +419,25 @@ export default function StudentDashboard() {
                     ) : (
                       <TrendingUp className="w-4 h-4 text-destructive rotate-180" />
                     )}
+=======
+            { name: 'Fractions Quiz', score: 92, date: 'Jan 18', course: 'Algebra' },
+            { name: 'Linear Equations Worksheet', score: 85, date: 'Jan 16', course: 'Algebra' },
+            { name: 'Variables Practice', score: 78, date: 'Jan 14', course: 'Pre-Algebra' },
+          ].map((grade, index) => (
+            <Card key={index} className="card-hover">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium">{grade.name}</p>
+                    <p className="text-sm text-muted-foreground">{grade.course} • {grade.date}</p>
+                  </div>
+                  <div className={`text-2xl font-bold ${
+                    grade.score >= 90 ? 'text-success' :
+                    grade.score >= 70 ? 'text-primary' :
+                    'text-warning'
+                  }`}>
+                    {grade.score}%
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                   </div>
                 </div>
               </CardContent>
@@ -370,11 +453,19 @@ export default function StudentDashboard() {
           {courses.map((course) => (
             <Card
               key={course.id}
+<<<<<<< HEAD
               className="overflow-hidden hover:shadow-medium transition-all duration-200 cursor-pointer group"
               style={{ borderTopWidth: 4, borderTopColor: course.color }}
             >
               <CardContent className="p-6">
                 <h3 className="font-semibold group-hover:text-primary transition-colors">{course.name}</h3>
+=======
+              className="overflow-hidden hover:shadow-medium transition-shadow cursor-pointer"
+              style={{ borderTopWidth: 4, borderTopColor: course.color }}
+            >
+              <CardContent className="p-6">
+                <h3 className="font-semibold">{course.name}</h3>
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                 <p className="text-sm text-muted-foreground mt-1">{course.teacher}</p>
                 
                 <div className="flex items-center justify-between mt-4 pt-4 border-t">
@@ -387,12 +478,18 @@ export default function StudentDashboard() {
                   </div>
                 </div>
                 
+<<<<<<< HEAD
                 <Progress value={78} className="h-1.5 mt-3" />
                 
                 <Button className="w-full mt-4" variant="outline" size="sm" asChild>
                   <Link to={`/student/class/${course.id}`}>
                     Go to Class
                     <ArrowRight className="w-4 h-4 ml-1" />
+=======
+                <Button className="w-full mt-4" variant="outline" asChild>
+                  <Link to={`/student/class/${course.id}`}>
+                    Go to Class
+>>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                   </Link>
                 </Button>
               </CardContent>
