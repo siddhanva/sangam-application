@@ -5,12 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-<<<<<<< HEAD
 import { BookOpen, Users, Sparkles } from 'lucide-react';
 import SangamLogo from '@/components/SangamLogo';
-=======
-import { GraduationCap, BookOpen, Users, Sparkles } from 'lucide-react';
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -23,14 +19,7 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-<<<<<<< HEAD
     await new Promise(resolve => setTimeout(resolve, 500));
-=======
-    
-    // Simulate loading
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
     const success = login(email, password, role);
     if (success) {
       navigate(role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard');
@@ -45,16 +34,8 @@ export default function Login() {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA2MCAwIEwgMCAwIDAgNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-30" />
         
         <div className="relative z-10 flex flex-col justify-center px-12 lg:px-20">
-<<<<<<< HEAD
           <div className="mb-8">
             <SangamLogo variant="white" className="h-12 text-3xl" />
-=======
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center">
-              <GraduationCap className="w-7 h-7 text-white" />
-            </div>
-            <span className="text-3xl font-bold text-white">Sangam</span>
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
           </div>
           
           <h1 className="text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
@@ -88,10 +69,6 @@ export default function Login() {
           </div>
         </div>
         
-<<<<<<< HEAD
-=======
-        {/* Decorative circles */}
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
         <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-white/5" />
         <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/5" />
       </div>
@@ -99,17 +76,8 @@ export default function Login() {
       {/* Right side - Login form */}
       <div className="flex-1 flex items-center justify-center p-8 bg-background">
         <div className="w-full max-w-md">
-<<<<<<< HEAD
           <div className="lg:hidden flex items-center justify-center mb-8">
             <SangamLogo className="h-10 text-2xl" />
-=======
-          {/* Mobile logo */}
-          <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
-              <GraduationCap className="w-6 h-6 text-primary-foreground" />
-            </div>
-            <span className="text-2xl font-bold">Sangam</span>
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
           </div>
 
           <Card className="border-0 shadow-soft">
@@ -118,10 +86,6 @@ export default function Login() {
               <CardDescription>Sign in to continue your learning journey</CardDescription>
             </CardHeader>
             <CardContent>
-<<<<<<< HEAD
-=======
-              {/* Role Toggle */}
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
               <div className="flex p-1 bg-muted rounded-lg mb-6">
                 <button
                   type="button"
@@ -171,11 +135,7 @@ export default function Login() {
                   />
                 </div>
                 
-<<<<<<< HEAD
                 <Button
-=======
-              <Button
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
                   type="submit"
                   variant="hero"
                   size="lg"
@@ -227,10 +187,6 @@ export default function Login() {
                 </Button>
               </form>
 
-<<<<<<< HEAD
-=======
-              {/* Demo credentials */}
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
               <div className="mt-6 p-4 bg-muted/50 rounded-lg">
                 <p className="text-sm font-medium text-muted-foreground mb-2">Demo Credentials</p>
                 <div className="space-y-1 text-sm">

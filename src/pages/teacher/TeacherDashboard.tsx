@@ -2,12 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
-<<<<<<< HEAD
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-=======
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 import StatCard from '@/components/cards/StatCard';
 import LessonCard from '@/components/cards/LessonCard';
 import AIInsightCard from '@/components/cards/AIInsightCard';
@@ -17,7 +14,6 @@ import {
   GitBranch,
   TrendingUp,
   ArrowRight,
-<<<<<<< HEAD
   Users,
   Clock,
   CheckCircle2,
@@ -54,10 +50,6 @@ const upcomingEvents = [
   { time: '1:00 PM', title: 'Department Meeting', type: 'meeting', color: '#F59E0B' },
   { time: '2:30 PM', title: 'Period 7 - Geometry', type: 'class', color: '#F59E0B' },
 ];
-=======
-} from 'lucide-react';
-import { lessons, aiInsights } from '@/data/dummyData';
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
 
 export default function TeacherDashboard() {
   const { user } = useAuth();
@@ -70,7 +62,6 @@ export default function TeacherDashboard() {
   const visibleInsights = aiInsights.filter(i => !dismissedInsights.includes(i.id));
   const recentLessons = lessons.slice(0, 6);
 
-<<<<<<< HEAD
   const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return 'Good morning';
@@ -106,23 +97,6 @@ export default function TeacherDashboard() {
 
       {/* Stats Grid */}
       <section className="mb-8">
-=======
-  return (
-    <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold">
-          Good morning, {user?.name?.split(' ')[0]}! 👋
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Here's what's happening in your classroom today.
-        </p>
-      </div>
-
-      {/* Stats Grid */}
-      <section className="mb-10">
-        <h2 className="text-lg font-semibold mb-4">Today's Overview</h2>
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             title="Assignments Due Today"
@@ -158,7 +132,6 @@ export default function TeacherDashboard() {
         </div>
       </section>
 
-<<<<<<< HEAD
       {/* Two Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         {/* Weekly Engagement Chart */}
@@ -305,12 +278,6 @@ export default function TeacherDashboard() {
             <Sparkles className="w-5 h-5 text-primary" />
             <h2 className="text-lg font-semibold">AI Insights</h2>
           </div>
-=======
-      {/* AI Insights */}
-      {visibleInsights.length > 0 && (
-        <section className="mb-10">
-          <h2 className="text-lg font-semibold mb-4">AI Insights</h2>
->>>>>>> 7bdc6b1d0ded3d5c01d7fbc0d7aeaf2a80360b29
           <div className="space-y-4">
             {visibleInsights.map((insight) => (
               <AIInsightCard

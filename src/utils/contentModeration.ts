@@ -312,3 +312,5 @@ export function getEffectivenessLabel(score: number): { label: string; color: st
   return { label: 'Concerning', color: 'destructive' };
 }
 
+
+
